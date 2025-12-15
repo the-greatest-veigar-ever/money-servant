@@ -276,6 +276,7 @@ const Dashboard = ({ transactions, currency, budgetLimits, setBudgetLimits, comp
                 </div>
             </div>
 
+
             {/* Charts Section */}
             <div className="charts-grid">
                 <div className="card chart-card" style={{ animationDelay: '0.4s' }}>
@@ -308,7 +309,24 @@ const Dashboard = ({ transactions, currency, budgetLimits, setBudgetLimits, comp
                                 </PieChart>
                             </ResponsiveContainer>
                         ) : (
-                            <div className="no-data">No expense data to display</div>
+                            <div className="no-data animate-fade-in" style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                height: '100%',
+                                color: 'var(--text-muted)'
+                            }}>
+                                <div style={{
+                                    background: 'rgba(255, 255, 255, 0.05)',
+                                    padding: '0.75rem',
+                                    borderRadius: '50%',
+                                    marginBottom: '0.75rem'
+                                }}>
+                                    <TrendingDown size={24} opacity={0.6} />
+                                </div>
+                                <p style={{ margin: 0, fontSize: '0.9rem' }}>No expenses yet</p>
+                            </div>
                         )}
                     </div>
                 </div>
@@ -353,7 +371,24 @@ const Dashboard = ({ transactions, currency, budgetLimits, setBudgetLimits, comp
                                 </AreaChart>
                             </ResponsiveContainer>
                         ) : (
-                            <div className="no-data">Add transactions to see your trend</div>
+                            <div className="no-data animate-fade-in" style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                height: '100%',
+                                color: 'var(--text-muted)'
+                            }}>
+                                <div style={{
+                                    background: 'rgba(255, 255, 255, 0.05)',
+                                    padding: '0.75rem',
+                                    borderRadius: '50%',
+                                    marginBottom: '0.75rem'
+                                }}>
+                                    <TrendingUp size={24} opacity={0.6} />
+                                </div>
+                                <p style={{ margin: 0, fontSize: '0.9rem' }}>No trend data available</p>
+                            </div>
                         )}
                     </div>
                 </div>

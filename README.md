@@ -1,10 +1,10 @@
 <div align="center">
 
-# 💰 Money Servant
+# Money Servant
 
-### Your Personal Budget Butler
+### Personal Financial Management System
 
-*A sleek, modern budget planner that makes tracking your finances feel effortless.*
+*A sophisticated budget planning solution tailored for modern financial oversight.*
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
@@ -15,61 +15,82 @@
 
 ---
 
-## ✨ Features
+## Overview
 
-🎯 **Smart Budget Tracking** — Set category-wise budget limits and get visual insights on your spending habits
+Money Servant is a high-performance personal finance application designed to provide users with absolute clarity and control over their monetary assets. Built with the latest web technologies, it offers a seamless, secure, and aesthetically refined experience for tracking expenses, managing budgets, and visualizing financial trends.
 
-📊 **Beautiful Analytics** — Interactive charts showing expense breakdown and financial trends over time
+## Key Features
 
-🔐 **PIN Protection** — Optional PIN lock with auto-lock timer to keep your finances private
+**Intelligent Budget Tracking**
+Define precise budget limits for various categories. The system provides real-time visual feedback on spending against these limits, ensuring financial discipline.
 
-🌗 **Dark & Light Mode** — Easy on the eyes, day or night
+**Advanced Analytics**
+Gain insights through interactive data visualization. The dashboard features dynamic charts for expense breakdowns and historical financial trends, powered by responsive vector graphics.
 
-👁️ **Privacy Mode** — Blur sensitive numbers with one click
+**Enhanced Security**
+Data integrity and privacy are paramount. The application supports an optional PIN lock mechanism with a configurable auto-lock timer to prevent unauthorized access.
 
-☁️ **Cloud Sync** — Your data follows you everywhere with Firebase
+**Privacy Mode**
+Designed for discretion, the Privacy Mode allows users to obscure sensitive numerical data instantly with a single interaction.
 
-📱 **Fully Responsive** — Works beautifully on desktop, tablet, and mobile
+**Adaptive Interface**
+A fully responsive design ensures a consistent and intuitive user experience across all devices, from desktop workstations to mobile handsets. The interface adapts seamlessly to light and dark system preferences.
 
-## 🚀 Tech Stack
+**Cloud Synchronization**
+Leveraging Firebase's robust infrastructure, all data is synchronized in real-time across devices, ensuring that your financial context is always up to date.
 
-| Layer | Technology |
-|-------|------------|
-| **Frontend** | React 19, Vite 7 |
-| **Styling** | Vanilla CSS with CSS Variables |
-| **Icons** | Lucide React |
-| **Charts** | Recharts |
-| **Backend** | Firebase Auth + Firestore |
-| **Font** | Be Vietnam Pro |
+## Technology Stack
 
-## 🏁 Getting Started
+| Component | Specification |
+|-----------|---------------|
+| **Core Framework** | React 19, Vite 7 |
+| **Styling Architecture** | Native CSS Variables, Responsive Design |
+| **Iconography** | Lucide React |
+| **Data Visualization** | Recharts |
+| **Backend Infrastructure** | Firebase Authentication, Cloud Firestore |
+| **Typography** | Be Vietnam Pro |
+
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- A Firebase project with Auth and Firestore enabled
+- Node.js 18 or higher
+- A Firebase project with Authentication and Firestore configured
 
 ### Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/the-greatest-veigar-ever/money-servant.git
-cd money-servant
+1.  **Clone the repository**
 
-# Install dependencies
-npm install
+    ```bash
+    git clone https://github.com/the-greatest-veigar-ever/money-servant.git
+    cd money-servant
+    ```
 
-# Set up environment variables
-cp .env.example .env.development
-# Edit .env.development with your Firebase config
+2.  **Install dependencies**
 
-# Start development server
-npm run dev
-```
+    ```bash
+    npm install
+    ```
 
-### Environment Variables
+3.  **Configure environment**
 
-Create `.env.development` and `.env.production` files with your Firebase config:
+    Copy the example configuration file:
+
+    ```bash
+    cp .env.example .env.development
+    ```
+
+    Edit `.env.development` and populate it with your Firebase project credentials.
+
+4.  **Start the development server**
+
+    ```bash
+    npm run dev
+    ```
+
+### Configuration
+
+The application requires the following environment variables to connect to Firebase:
 
 ```env
 VITE_FIREBASE_API_KEY=your_api_key
@@ -79,59 +100,37 @@ VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
 VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
-VITE_FIREBASE_COLLECTION_PREFIX=dev_  # Use empty for production
 ```
 
-## 📁 Project Structure
+## Project Architecture
+
+The codebase follows a modular component-based structure for maintainability and scalability:
 
 ```
 src/
-├── components/        # React components
-│   ├── Dashboard.jsx     # Main dashboard with charts
-│   ├── TransactionForm.jsx
-│   ├── TransactionList.jsx
-│   ├── BudgetModal.jsx
-│   ├── LockScreen.jsx
-│   └── ...
-├── hooks/             # Custom React hooks
-│   ├── useFirestore.js   # Firebase data sync
-│   └── useTheme.js       # Theme management
-├── context/           # React context providers
-├── utils/             # Utility functions
-├── styles/            # Global CSS
-└── firebase.js        # Firebase configuration
+├── components/        # Reusable UI components
+├── hooks/             # Custom logic encapsulation
+├── context/           # Global state management
+├── utils/             # Helper functions and formatters
+├── styles/            # Design system and theme definitions
+└── firebase.js        # Infrastructure configuration
 ```
 
-## 🎨 Design Philosophy
+## Design Philosophy
 
-Money Servant embraces a **Soft Luxury** aesthetic:
+The user interface follows a **Soft Luxury** design language, prioritizing focus and elegance:
+- **Refined Color Palette**: Utilizing muted gold and high-contrast neutrals.
+- **Micro-interactions**: Subtle animations provide context without distraction.
+- **Glassmorphism**: Translucent elements create depth and hierarchy.
 
-- **Muted Gold** accents for elegance
-- **Cream & Soft Black** for comfortable viewing
-- **Smooth animations** for delightful interactions
-- **Generous whitespace** for clarity
+## License
 
-## 🔒 Security
-
-- Firebase config loaded from environment variables (not hardcoded)
-- Firestore security rules protect user data
-- Optional PIN protection with configurable timeout
-- Privacy mode to hide sensitive information
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
-
-## 📄 License
-
-This project is licensed under the MIT License.
+This software is distributed under the MIT License.
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by [Nguyen Minh Quan](https://github.com/the-greatest-veigar-ever)**
-
-*"Let your money serve you, not the other way around."*
+**Developed by [Nguyen Minh Quan](https://github.com/the-greatest-veigar-ever)**
 
 </div>

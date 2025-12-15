@@ -58,16 +58,18 @@ const SettingsModal = ({ isOpen, onClose, settings, onUpdateSettings, hasPin, on
                                 <label className="setting-label">
                                     <Clock size={16} /> Auto-Lock Timeout
                                 </label>
-                                <select
-                                    value={settings.lockTimeout}
-                                    onChange={(e) => handleChange('lockTimeout', Number(e.target.value))}
-                                    className="setting-select"
-                                >
-                                    <option value={1}>After 1 minute</option>
-                                    <option value={5}>After 5 minutes</option>
-                                    <option value={15}>After 15 minutes</option>
-                                    <option value={30}>After 30 minutes</option>
-                                </select>
+                                <div className="setting-control">
+                                    <select
+                                        value={settings.lockTimeout}
+                                        onChange={(e) => handleChange('lockTimeout', Number(e.target.value))}
+                                        className="setting-select"
+                                    >
+                                        <option value={1}>After 1 minute</option>
+                                        <option value={5}>After 5 minutes</option>
+                                        <option value={15}>After 15 minutes</option>
+                                        <option value={30}>After 30 minutes</option>
+                                    </select>
+                                </div>
                             </div>
                         </>
                     )}
@@ -94,6 +96,8 @@ const SettingsModal = ({ isOpen, onClose, settings, onUpdateSettings, hasPin, on
                     gap: 0.5rem;
                     font-weight: 500;
                     color: var(--text-main);
+                    white-space: nowrap;
+                    flex-shrink: 0;
                 }
                 .toggle-group {
                     display: flex;

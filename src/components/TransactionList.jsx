@@ -1,34 +1,91 @@
 import React, { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Trash2, ArrowUp, ArrowDown, ClipboardList } from 'lucide-react';
 import { formatCurrency } from '../utils/format';
 import { getCategoryIcon } from '../utils/categories';
 import TransactionDetailModal from './TransactionDetailModal';
+import { useToast } from '../context/ToastContext';
 
 const TransactionList = ({ transactions, onDeleteTransaction, currency, privacyMode }) => {
+  const { showToast } = useToast();
   const [selectedTransaction, setSelectedTransaction] = useState(null);
+  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' = newest first, 'asc' = oldest first
 
   const handleTransactionClick = (transaction) => {
     setSelectedTransaction(transaction);
+  };
+
+  const handleDelete = (e, id) => {
+    e.stopPropagation();
+    onDeleteTransaction(id);
+    showToast('Transaction deleted', 'info');
   };
 
   const handleCloseModal = () => {
     setSelectedTransaction(null);
   };
 
+  // Format time as HH:MM
+  const formatTime = (isoString) => {
+    if (!isoString) return null;
+    const date = new Date(isoString);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
+  // Sort transactions by createdAt, respecting sort order
+  const sortedTransactions = [...transactions].sort((a, b) => {
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : a.id;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : b.id;
+    return sortOrder === 'desc' ? timeB - timeA : timeA - timeB;
+  });
+
+  const toggleSortOrder = () => {
+    setSortOrder(prev => prev === 'desc' ? 'asc' : 'desc');
+  };
+
+  const SortIcon = sortOrder === 'desc' ? ArrowDown : ArrowUp;
+
   return (
     <div className="card">
-      <h3 style={{ marginBottom: 'var(--spacing-sm)' }}>Recent Transactions</h3>
+      <div className="transaction-header">
+        <h3>Recent Transactions</h3>
+        {transactions.length > 0 && (
+          <button
+            className="sort-btn"
+            onClick={toggleSortOrder}
+            title={sortOrder === 'desc' ? 'Showing newest first' : 'Showing oldest first'}
+          >
+            <SortIcon size={16} />
+            <span>{sortOrder === 'desc' ? 'Newest' : 'Oldest'}</span>
+          </button>
+        )}
+      </div>
 
       {transactions.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 'var(--spacing-md) 0' }}>
-          No transactions yet. Start by adding one!
-        </p>
+        <div className="empty-state animate-fade-in" style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '2rem 1rem',
+          color: 'var(--text-muted)'
+        }}>
+          <div style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            padding: '1rem',
+            borderRadius: '50%',
+            marginBottom: '1rem'
+          }}>
+            <ClipboardList size={32} opacity={0.6} />
+          </div>
+          <p style={{ margin: 0, fontWeight: 500 }}>No transactions yet</p>
+          <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem', opacity: 0.7 }}>Start tracking by adding one!</p>
+        </div>
       ) : (
-        <div className="transaction-list">
-          {transactions.slice().reverse().map((transaction) => (
+        <div className="transaction-list animate-fade-in">
+          {sortedTransactions.map((transaction) => (
             <div
               key={transaction.id}
-              className="transaction-item"
+              className="transaction-item animate-slide-in"
               onClick={() => handleTransactionClick(transaction)}
             >
               <div className="transaction-icon" style={{
@@ -42,6 +99,7 @@ const TransactionList = ({ transactions, onDeleteTransaction, currency, privacyM
                 <div className="transaction-desc">{transaction.title || transaction.description}</div>
                 <div className="transaction-meta">
                   {transaction.category} • {new Date(transaction.date).toLocaleDateString()}
+                  {transaction.createdAt && ` at ${formatTime(transaction.createdAt)}`}
                 </div>
               </div>
 
@@ -57,10 +115,7 @@ const TransactionList = ({ transactions, onDeleteTransaction, currency, privacyM
 
               <button
                 className="btn-icon delete-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDeleteTransaction(transaction.id);
-                }}
+                onClick={(e) => handleDelete(e, transaction.id)}
                 aria-label="Delete transaction"
               >
                 <Trash2 size={18} />
@@ -81,6 +136,36 @@ const TransactionList = ({ transactions, onDeleteTransaction, currency, privacyM
       )}
 
       <style>{`
+        .transaction-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: var(--spacing-sm);
+        }
+        
+        .transaction-header h3 {
+          margin: 0;
+        }
+        
+        .sort-btn {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          padding: 6px 10px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: var(--border-radius-sm);
+          color: var(--text-muted);
+          font-size: 0.75rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        
+        .sort-btn:hover {
+          background: rgba(255, 255, 255, 0.1);
+          color: var(--text-main);
+        }
+
         .transaction-list {
           display: flex;
           flex-direction: column;

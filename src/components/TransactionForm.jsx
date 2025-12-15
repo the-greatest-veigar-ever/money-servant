@@ -1,11 +1,20 @@
-import React, { useState } from 'react';
-import { PlusCircle, Calendar } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { PlusCircle, Calendar, Clock } from 'lucide-react';
 import { parseAmount, formatNumberInput } from '../utils/format';
 import { CATEGORIES } from '../utils/categories';
+import { useToast } from '../context/ToastContext';
 
 import CategorySelect from './CategorySelect';
 
+// Get current time in HH:MM format
+const getCurrentTime = () => {
+    const now = new Date();
+    // Use toLocaleTimeString to respect user's locale but force HH:MM 24h format for input usage
+    return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+};
+
 const TransactionForm = ({ onAddTransaction, currency }) => {
+    const { showToast } = useToast(); // Use hook
     const [title, setTitle] = useState('');
     const [notes, setNotes] = useState('');
     const [amount, setAmount] = useState('');
@@ -13,6 +22,10 @@ const TransactionForm = ({ onAddTransaction, currency }) => {
     const [type, setType] = useState('expense');
     const [category, setCategory] = useState('General');
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+    const [time, setTime] = useState(getCurrentTime());
+
+    const dateInputRef = useRef(null);
+    const timeInputRef = useRef(null);
 
     const handleAmountChange = (e) => {
         const val = e.target.value;
@@ -43,9 +56,11 @@ const TransactionForm = ({ onAddTransaction, currency }) => {
             type,
             category,
             date: date,
+            createdAt: new Date(`${date}T${time}:00`).toISOString(), // Combine date + time for timestamp
         };
 
         onAddTransaction(newTransaction);
+        showToast('Transaction added successfully!', 'success');
 
         // Reset form
         setTitle('');
@@ -54,6 +69,7 @@ const TransactionForm = ({ onAddTransaction, currency }) => {
         setDisplayAmount('');
         setCategory('General');
         setDate(new Date().toISOString().split('T')[0]);
+        setTime(getCurrentTime());
     };
 
     return (
@@ -114,15 +130,38 @@ const TransactionForm = ({ onAddTransaction, currency }) => {
 
                     <div className="form-group">
                         <label>Date</label>
-                        <div className="date-input-wrapper">
+                        <div className="datetime-input-wrapper">
                             <input
+                                ref={dateInputRef}
                                 type="date"
                                 value={date}
                                 onChange={(e) => setDate(e.target.value)}
                                 required
-                                className="date-input"
+                            />
+                            <Calendar
+                                size={18}
+                                className="datetime-icon"
+                                onClick={() => dateInputRef.current?.showPicker()}
                             />
                         </div>
+                    </div>
+                </div>
+
+                <div className="form-group">
+                    <label>Time</label>
+                    <div className="datetime-input-wrapper">
+                        <input
+                            ref={timeInputRef}
+                            type="time"
+                            value={time}
+                            onChange={(e) => setTime(e.target.value)}
+                            required
+                        />
+                        <Clock
+                            size={18}
+                            className="datetime-icon"
+                            onClick={() => timeInputRef.current?.showPicker()}
+                        />
                     </div>
                 </div>
 
@@ -148,19 +187,41 @@ const TransactionForm = ({ onAddTransaction, currency }) => {
             grid-template-columns: 1fr;
           }
         }
-        .date-input-wrapper {
+        
+        /* Wrapper for date/time inputs with custom icons */
+        .datetime-input-wrapper {
           position: relative;
+          display: flex;
+          align-items: center;
         }
-        .date-input {
+        
+        .datetime-input-wrapper input {
+          width: 100%;
           padding-right: 2.5rem;
         }
-        .calendar-icon {
+        
+        /* Hide native browser icons */
+        .datetime-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator,
+        .datetime-input-wrapper input[type="time"]::-webkit-calendar-picker-indicator {
+          opacity: 0;
           position: absolute;
-          right: 1rem;
-          top: 50%;
-          transform: translateY(-50%);
-          pointer-events: none;
+          right: 0;
+          width: 2.5rem;
+          height: 100%;
+          cursor: pointer;
+        }
+        
+        /* Custom Lucide icons */
+        .datetime-icon {
+          position: absolute;
+          right: 0.875rem;
           color: var(--text-muted);
+          pointer-events: none;
+          transition: color 0.2s;
+        }
+        
+        .datetime-input-wrapper:hover .datetime-icon {
+          color: var(--text-main);
         }
       `}</style>
         </div>

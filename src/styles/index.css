@@ -800,6 +800,51 @@ label {
     transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
+/* Premium Glass Toast Animations */
+@keyframes toastSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(100%) scale(0.9);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateX(-10px) scale(1.02);
+    }
+
+    80% {
+        transform: translateX(5px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toastSlideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(20px) scale(0.9);
+    }
+}
+
+@keyframes progressShrink {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}
+
+
 /* Enhanced Budget Modal Styles */
 .budget-modal-header-summary {
     background: var(--background-main);

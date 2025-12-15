@@ -11,6 +11,7 @@ import LoadingSpinner from './components/LoadingSpinner';
 
 import SettingsModal from './components/SettingsModal';
 import { Settings } from 'lucide-react';
+import { ToastProvider } from './context/ToastContext';
 
 const AuthenticatedApp = () => {
   const { currentUser, logout } = useAuth();
@@ -19,7 +20,7 @@ const AuthenticatedApp = () => {
   const [isSettingUpPin, setIsSettingUpPin] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isVerifyingRemoval, setIsVerifyingRemoval] = useState(false);
-  const [lastActive, setLastActive] = useState(Date.now());
+
 
   const {
     transactions = [],
@@ -41,6 +42,8 @@ const AuthenticatedApp = () => {
   } = data;
 
   // Auto-lock logic
+  const lastActiveRef = useRef(Date.now());
+
   useEffect(() => {
     if (!pin || !isUnlocked) return;
 
@@ -48,18 +51,13 @@ const AuthenticatedApp = () => {
       const now = Date.now();
       const timeoutMs = settings.lockTimeout * 60 * 1000;
 
-      if (settings.lockTimeout > 0 && (now - lastActive > timeoutMs)) {
+      if (settings.lockTimeout > 0 && (now - lastActiveRef.current > timeoutMs)) {
         setIsUnlocked(false);
       }
     };
 
-    // Optimization: Only update state if significant time has passed (e.g. 1 minute)
-    // or use a ref for immediate tracking if needed. For now, simple throttling:
     const activityHandler = () => {
-      const now = Date.now();
-      if (now - lastActive > 60000) { // Only update lastActive state every minute
-        setLastActive(now);
-      }
+      lastActiveRef.current = Date.now();
     };
 
     // Listen for user activity
@@ -68,7 +66,7 @@ const AuthenticatedApp = () => {
     window.addEventListener('click', activityHandler);
     window.addEventListener('touchstart', activityHandler);
 
-    const interval = setInterval(checkAutoLock, 10000); // Check every 10s
+    const interval = setInterval(checkAutoLock, 5000); // Check every 5s for better responsiveness
 
     return () => {
       window.removeEventListener('mousemove', activityHandler);
@@ -77,7 +75,7 @@ const AuthenticatedApp = () => {
       window.removeEventListener('touchstart', activityHandler);
       clearInterval(interval);
     };
-  }, [pin, isUnlocked, settings.lockTimeout, lastActive]);
+  }, [pin, isUnlocked, settings.lockTimeout]);
 
   useEffect(() => {
     if (!pin) {
@@ -306,7 +304,9 @@ const AppContent = () => {
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <ToastProvider>
+        <AppContent />
+      </ToastProvider>
     </AuthProvider>
   );
 }
